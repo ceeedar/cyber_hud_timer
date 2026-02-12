@@ -13,3 +13,5 @@
 🧬 闪烁扫描点
 
 💥 启动瞬间的粒子喷射
+
+git remote add origin https://github.com/ceeedar/cyber_hud_timer.git
