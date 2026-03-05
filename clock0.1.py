@@ -16,16 +16,16 @@ PARTICLE_COUNT = 18
 PARTICLE_SPEED = 0.6
 TRAIL_LENGTH = 8
 
-if len(sys.argv) > 1:
-    TOTAL_HOURS = float(sys.argv[1])
-else:
-    TOTAL_HOURS = 7.0
-# TOTAL_HOURS = float(input("请输入倒计时小时数（例如 7）："))
+# if len(sys.argv) > 1:
+#     TOTAL_HOURS = float(sys.argv[1])
+# else:
+#     TOTAL_HOURS = 7.0
+TOTAL_HOURS = float(input("请输入倒计时小时数（例如 7）："))
 TOTAL_TIME = TOTAL_HOURS * 3600
 
 TRANSPARENT_COLOR = "#000000"
 
-# ================== 工具函数 ==================
+# ================== 颜色范围控制和颜色呼吸 ==================
 def clamp(x, a=0, b=255):
     return max(a, min(b, int(x)))
 
@@ -44,7 +44,12 @@ root.wm_attributes("-transparentcolor", TRANSPARENT_COLOR)
 sw, sh = root.winfo_screenwidth(), root.winfo_screenheight()
 root.geometry(f"{SIZE}x{SIZE}+{sw-SIZE-30}+{sh-SIZE-80}")
 
-canvas = tk.Canvas(root, bg=TRANSPARENT_COLOR, width=SIZE, height=SIZE, highlightthickness=0)
+canvas = tk.Canvas(
+    root,
+    bg=TRANSPARENT_COLOR,
+    width=SIZE, height=SIZE,
+    highlightthickness=0
+)
 canvas.pack()
 
 cx = cy = SIZE // 2
@@ -69,7 +74,7 @@ def draw(progress, t):
 
     extent = progress * 360
 
-    # ====== ① 启动圆点 → 圆环 ======
+    # ====== 启动圆点 → 圆环 ======
     if progress < 0.01:
         pulse = 6 + 4
 
@@ -96,7 +101,7 @@ def draw(progress, t):
                 width=RING_WIDTH + i*2
             )
 
-    # ====== ② 粒子 + 拖尾 ======
+    # ====== 粒子 ======
     for p in particles:
         p["angle"] += p["speed"]
         rad = math.radians(p["angle"])
